@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe</title>
+
+    <!--Boostrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (untuk ikon profil) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!--Font-->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #190d62;
+            font-family: "Fredoka", sans-serif;
+            color: white;
+        }
+
+        /*Navigation Bar*/
+        nav {
+            background-color: #FE7A36;
+            color: black;
+        }
+
+        .navbar-brand {
+            font-family: "Lobster Two", sans-serif;
+            font-size: 30px;
+        }
+
+        .nav-link {
+            color: black;
+            font-size: 21px;
+            font-family: "Fredoka", sans-serif;
+        }
+
+        .navbar-nav {
+            gap: 35px;
+        }
+
+        /*Profile Login*/
+        .profile-login {
+            color: black;
+            font-size: 40px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        /*Search Box*/
+        .search-box {
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .search-input {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 2px solid #FE7A36;
+            color: white;
+            padding: 10px 20px;
+        }
+
+        .search-input:focus {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: #FE7A36;
+            color: white;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /*Recipe Card*/
+        .page-title {
+            font-family: "Lobster Two", sans-serif;
+            color: #FE7A36;
+            font-size: 50px;
+        }
+
+        .card {
+            background-color: #FE7A36;
+            color: white;
+            border-radius: 30px;
+            overflow: hidden;
+            border: none;
+        }
+
+        .collapsing {
+            transition: none;
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .card-title {
+            font-family: "Lobster Two", sans-serif;
+            font-size: 50px;
+            text-align: center;
+        }
+
+        .btn-resep {
+            background-color: #190d62;
+            color: #E9F6FF;
+            width: 100%;
+            border-radius: 30px;
+            transition: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+
+                <a class="navbar-brand me-5" href="Front_Page_PBL.html"><b>FoodTour</b></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="Recipe.html"><b><u>Recipe</u></b></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Restaurant_Review.html">Restaurant Review</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="Event.html">Event</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Forum.html">Forum</a>
+                        </li>
+                    </ul>
+
+                    <a href="Login_Page_PBL.html" class="profile-login" title="Login Customer">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!--Contain-->
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mt-4 gap-3 px-4">
+            <h1 class="page-title mb-4">Resep Makanan Nusantara</h1>
+
+            <div class="search-box position-relative">
+                <input type="text" id="searchInput" class="form-control search-input pe-5"
+                    placeholder="Cari resep makanan...">
+                <i class="bi bi-search position-absolute top-50 end-0 translate-middle-y me-3"
+                    style="color: #FE7A36;"></i>
+            </div>
+        </div>
+
+        <div class="container py-5">
+            <div class="row g-4 align-items-start">
+
+                <!-- Card 1 (Diberi ID agar bisa dikontrol Admin) -->
+                <div class="col-md-4" id="card-resepSate">
+                    <div class="card">
+                        <img src="Sate Ayam.jpe" class="card-img-top" alt="Sate Ayam">
+                        <div class="card-body">
+                            <h2 class="card-title">Sate Ayam</h2>
+
+                            <button class="btn btn-resep" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#resepSate" aria-expanded="false" aria-controls="resepSate">
+                                Lihat Resep
+                            </button>
+
+                            <div class="collapse" id="resepSate">
+                                <div class="resep-detail">
+                                    <h5>Bahan-bahan</h5>
+                                    <ul>
+                                        <li>250 gram daging ayam fillet</li>
+                                        <li>10 tusuk sate</li>
+                                        <li>3 sdm kecap manis</li>
+                                        <li>1 sdm minyak goreng</li>
+                                        <li>2 siung bawang putih</li>
+                                        <li>½ sdt ketumbar bubuk</li>
+                                        <li>Garam dan lada secukupnya</li>
+                                        <li>Jeruk limau (opsional)</li>
+                                    </ul>
+
+                                    <h5>Bahan Bumbu Kacang Sederhana</h5>
+                                    <ul>
+                                        <li>3 sdm selai kacang atau kacang tanah halus</li>
+                                        <li>2 sdm kecap manis</li>
+                                        <li>100 ml air hangat</li>
+                                        <li>1 siung bawang putih</li>
+                                        <li>Cabai sesuai selera</li>
+                                    </ul>
+
+                                    <h5>Cara Membuat</h5>
+                                    <ol>
+                                        <li>Potong ayam berbentuk dadu kecil.</li>
+                                        <li>Haluskan bawang putih, lalu campurkan dengan kecap, minyak, ketumbar, garam,
+                                            dan
+                                            lada.</li>
+                                        <li>Masukkan ayam dan diamkan selama 15 menit.</li>
+                                        <li>Tusukkan ayam ke tusuk sate.</li>
+                                        <li>Panggang menggunakan teflon atau alat pemanggang sampai matang merata.</li>
+                                        <li>Campurkan semua bahan bumbu kacang hingga merata.</li>
+                                        <li>Sajikan sate dengan bumbu kacang dan kecap manis.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Diberi ID agar bisa dikontrol Admin) -->
+                <div class="col-md-4" id="card-resepNasgor">
+                    <div class="card">
+                        <img src="Nasi goreng.jpe" class="card-img-top" alt="Nasi Goreng">
+                        <div class="card-body">
+                            <h2 class="card-title">Nasi Goreng</h2>
+
+                            <button class="btn btn-resep" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#resepNasgor" aria-expanded="false" aria-controls="resepNasgor">
+                                Lihat Resep
+                            </button>
+
+                            <div class="collapse" id="resepNasgor">
+                                <div class="resep-detail">
+                                    <h5>Bahan-bahan</h5>
+                                    <ul>
+                                        <li>1 piring nasi putih</li>
+                                        <li>1 butir telur</li>
+                                        <li>2 siung bawang putih</li>
+                                        <li>2 siung bawang merah</li>
+                                        <li>2 sdm kecap manis</li>
+                                        <li>1 sdm saus tiram (opsional)</li>
+                                        <li>Garam dan lada secukupnya</li>
+                                        <li>Minyak goreng secukupnya</li>
+                                        <li>Daun bawang (opsional)</li>
+                                    </ul>
+
+                                    <h5>Cara Membuat</h5>
+                                    <ol>
+                                        <li>Iris bawang merah dan bawang putih.</li>
+                                        <li>Panaskan minyak di wajan.</li>
+                                        <li>Tumis bawang sampai harum.</li>
+                                        <li>Masukkan telur, lalu orak-arik.</li>
+                                        <li>Masukkan nasi putih.</li>
+                                        <li>Tambahkan kecap manis, saus tiram, garam, dan lada.</li>
+                                        <li>Aduk hingga semua bahan tercampur rata dan nasi panas merata.</li>
+                                        <li>Sajikan dengan telur mata sapi atau kerupuk.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Diberi ID agar bisa dikontrol Admin) -->
+                <div class="col-md-4" id="card-resepMie">
+                    <div class="card">
+                        <img src="Mie Goreng.jpe" class="card-img-top" alt="Mie Goreng">
+                        <div class="card-body">
+                            <h2 class="card-title">Mie Goreng</h2>
+
+                            <button class="btn btn-resep" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#resepMie" aria-expanded="false" aria-controls="resepMie">
+                                Lihat Resep
+                            </button>
+
+                            <div class="collapse" id="resepMie">
+                                <div class="resep-detail">
+                                    <h5>Bahan-bahan</h5>
+                                    <ul>
+                                        <li>1 bungkus mie telur</li>
+                                        <li>1 butir telur</li>
+                                        <li>2 siung bawang putih</li>
+                                        <li>2 siung bawang merah</li>
+                                        <li>1 sdm kecap manis</li>
+                                        <li>1 sdm saus tiram (opsional)</li>
+                                        <li>Sawi atau kol secukupnya</li>
+                                        <li>Garam dan lada secukupnya</li>
+                                        <li>Minyak goreng secukupnya</li>
+                                    </ul>
+
+                                    <h5>Cara Membuat</h5>
+                                    <ol>
+                                        <li>Rebus mie sampai matang, kemudian tiriskan.</li>
+                                        <li>Iris bawang merah dan bawang putih.</li>
+                                        <li>Panaskan minyak, lalu tumis bawang sampai harum.</li>
+                                        <li>Masukkan telur dan orak-arik.</li>
+                                        <li>Masukkan sayuran seperti sawi atau kol.</li>
+                                        <li>Masukkan mie yang sudah direbus.</li>
+                                        <li>Tambahkan kecap manis, saus tiram, garam, dan lada.</li>
+                                        <li>Aduk sampai bumbu merata dan sajikan.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Harus Login dulu
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'Login_Page_PBL.html';
+        }
+    </script>
+
+</body>
+
+</html>

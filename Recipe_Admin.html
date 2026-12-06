@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Recipe - FoodTour</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #190d62;
+            font-family: "Fredoka", sans-serif;
+            color: white;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #FE7A36;
+            color: black;
+        }
+
+        .navbar-brand {
+            font-family: "Lobster Two", sans-serif;
+            font-size: 30px;
+        }
+
+        .nav-link {
+            color: black;
+            font-size: 21px;
+            font-family: "Fredoka", sans-serif;
+        }
+
+        .navbar-nav {
+            gap: 35px;
+        }
+
+        /* Profile Login */
+        .profile-login {
+            color: black;
+            font-size: 40px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        /* Page Title */
+        .page-title {
+            font-family: "Lobster Two", sans-serif;
+            color: #FE7A36;
+            font-size: 50px;
+        }
+
+        /* Kotak Statistik (Disamakan dengan Event_Admin.html & Restaurant_Review_Admin.html) */
+        .stat-card {
+            background-color: rgba(15, 10, 45, 0.9);
+            border: 2px solid #FE7A36;
+            border-radius: 18px;
+            padding: 20px 25px;
+        }
+
+        .stat-value {
+            font-size: 38px;
+            font-weight: 700;
+            color: #FE7A36;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 4px;
+        }
+
+        /* Gaya Tabel */
+        .table-custom {
+            background-color: rgba(15, 10, 45, 0.9);
+            color: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .table-custom thead {
+            background-color: #FE7A36;
+            color: #190d62;
+        }
+
+        .table-custom th,
+        .table-custom td {
+            vertical-align: middle;
+            border-color: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+        }
+
+        .thumb-img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .btn-aksi-statis,
+        .btn-aksi-statis:hover,
+        .btn-aksi-statis:focus,
+        .btn-aksi-statis:active {
+            transition: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <!--NAVBAR-->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+
+                <a class="navbar-brand me-5" href="Front_Page_PBL.html"><b>FoodTour</b></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="Recipe_Admin.html"><b><u>Recipe</u></b></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Restaurant_Review_Admin.html">Restaurant Review</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="Event_Admin.html">Event</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Forum_Admin.html">Forum</a>
+                        </li>
+                    </ul>
+
+                    <a href="Login_Page_PBL.html" class="profile-login" title="Login Customer">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!--KONTEN TABEL ADMIN-->
+        <div class="container py-5">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <h1 class="page-title mb-0">Admin - Status Tayang Resep</h1>
+            </div>
+
+            <!-- Kotak Ringkasan Statistik (Disamakan dengan Event_Admin.html) -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Ditayangkan</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Menunggu Ditayangkan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Daftar Resep -->
+            <div class="table-responsive">
+                <table class="table table-custom text-white mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">No</th>
+                            <th style="width: 110px;">Foto</th>
+                            <th>Nama Makanan</th>
+                            <th>Jumlah Bahan</th>
+                            <th style="width: 210px;">Status</th>
+                            <th class="text-center" style="width: 220px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><img src="Sate Ayam.jpe" class="thumb-img" alt="Sate Ayam"></td>
+                            <td class="fw-bold fs-5">Sate Ayam</td>
+                            <td>13 bahan</td>
+                            <td>
+                                <span class="badge bg-success px-3 py-2 rounded-pill">Ditayangkan</span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-danger btn-sm rounded-pill px-3 btn-aksi-statis">
+                                    Hilangkan Resep
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td><img src="Nasi goreng.jpe" class="thumb-img" alt="Nasi Goreng"></td>
+                            <td class="fw-bold fs-5">Nasi Goreng</td>
+                            <td>9 bahan</td>
+                            <td>
+                                <span class="badge bg-success px-3 py-2 rounded-pill">Ditayangkan</span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-danger btn-sm rounded-pill px-3 btn-aksi-statis">
+                                    Hilangkan Resep
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td><img src="Mie Goreng.jpe" class="thumb-img" alt="Mie Goreng"></td>
+                            <td class="fw-bold fs-5">Mie Goreng</td>
+                            <td>9 bahan</td>
+                            <td>
+                                <span class="badge bg-success px-3 py-2 rounded-pill">Ditayangkan</span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-danger btn-sm rounded-pill px-3 btn-aksi-statis">
+                                    Hilangkan Resep
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Harus Login dulu
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'Login_Page_PBL.html';
+        }
+    </script>
+</body>
+
+</html>

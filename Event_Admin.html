@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Event - FoodTour</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #190d62;
+            font-family: "Fredoka", sans-serif;
+            color: white;
+        }
+
+        /*Navigation Bar*/
+        nav {
+            background-color: #FE7A36;
+            color: black;
+        }
+
+        .navbar-brand {
+            font-family: "Lobster Two", sans-serif;
+            font-size: 30px;
+        }
+
+        .nav-link {
+            color: black;
+            font-size: 21px;
+            font-family: "Fredoka", sans-serif;
+        }
+
+        .navbar-nav {
+            gap: 35px;
+        }
+
+        /*Profile Login*/
+        .profile-login {
+            color: black;
+            font-size: 40px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        /*Page Title*/
+        .page-title {
+            font-family: "Lobster Two", sans-serif;
+            color: #FE7A36;
+            font-size: 50px;
+        }
+
+        /*Kotak Statistik*/
+        .stat-card {
+            background-color: rgba(15, 10, 45, 0.9);
+            border: 2px solid #FE7A36;
+            border-radius: 18px;
+            padding: 20px 25px;
+        }
+
+        .stat-value {
+            font-size: 38px;
+            font-weight: 700;
+            color: #FE7A36;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 4px;
+        }
+
+        /*Tombol Tambah Event (Statis)*/
+        .btn-tambah-event,
+        .btn-tambah-event:hover,
+        .btn-tambah-event:focus,
+        .btn-tambah-event:active {
+            background-color: #FE7A36 !important;
+            color: #190d62 !important;
+            border: none !important;
+            border-radius: 14px;
+            padding: 10px 22px;
+            font-weight: 700;
+            transition: none !important;
+            box-shadow: none !important;
+        }
+
+        /*Tabel*/
+        .table-custom {
+            background-color: rgba(15, 10, 45, 0.9);
+            color: white;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .table-custom thead {
+            background-color: #FE7A36;
+            color: #190d62;
+        }
+
+        .table-custom th,
+        .table-custom td {
+            vertical-align: middle;
+            border-color: rgba(255, 255, 255, 0.15);
+            padding: 18px 20px;
+        }
+
+        /*Progress Bar*/
+        .progress-custom {
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            min-width: 130px;
+        }
+
+        .progress-bar-custom {
+            background-color: #FE7A36;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /*Tombol Hapus (Statis)*/
+        .btn-statis,
+        .btn-statis:hover,
+        .btn-statis:focus,
+        .btn-statis:active {
+            transition: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <!--Navigation Bar-->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand me-5" href="Front_Page_PBL.html"><b>FoodTour</b></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Recipe_Admin.html">Recipe</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Restaurant_Review_Admin.html">Restaurant Review</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="Event_Admin.html"><b><u>Event</u></b></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Forum_Admin.html">Forum</a>
+                        </li>
+                    </ul>
+
+                    <a href="Login_Page_PBL.html" class="profile-login" title="Login Customer">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!--Konten Laporan Event-->
+        <div class="container py-5">
+
+            <!--Header & Tombol Tambah Event-->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <h1 class="page-title mb-0">Admin - Laporan Event</h1>
+
+                <button type="button" class="btn btn-tambah-event">
+                    Tambah event
+                </button>
+            </div>
+
+            <!--Kotak Ringkasan Statistik-->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Total event</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-value">146</div>
+                        <div class="stat-label">Total peserta</div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Tabel Laporan Event-->
+            <div class="table-responsive">
+                <table class="table table-custom text-white mb-0">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Tanggal</th>
+                            <th>Peserta</th>
+                            <th>Keterisian</th>
+                            <th class="text-center" style="width: 130px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="fw-bold fs-5">Pasar Nusantara</div>
+                                <small class="text-white-50">Taman Bungkul, Surabaya</small>
+                            </td>
+                            <td>28 – 30 November 2026</td>
+                            <td class="fw-semibold">84/120</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="progress-custom flex-grow-1">
+                                        <div class="progress-bar-custom" style="width: 70%;"></div>
+                                    </div>
+                                    <small class="text-white-50" style="width: 38px;">70%</small>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-danger btn-sm rounded-3 px-3 fw-semibold btn-statis">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="fw-bold fs-5">Bazzar Kuliner</div>
+                                <small class="text-white-50">Grand City Mall, Surabaya</small>
+                            </td>
+                            <td>5 – 7 Desember 2026</td>
+                            <td class="fw-semibold">22/25</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="progress-custom flex-grow-1">
+                                        <div class="progress-bar-custom" style="width: 88%;"></div>
+                                    </div>
+                                    <small class="text-white-50" style="width: 38px;">88%</small>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-danger btn-sm rounded-3 px-3 fw-semibold btn-statis">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="fw-bold fs-5">Pasar Kuliner</div>
+                                <small class="text-white-50">Alun-Alun Kota Malang</small>
+                            </td>
+                            <td>12 – 14 Desember 2026</td>
+                            <td class="fw-semibold">40/40</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="progress-custom flex-grow-1">
+                                        <div class="progress-bar-custom" style="width: 100%;"></div>
+                                    </div>
+                                    <small class="text-white-50" style="width: 38px;">100%</small>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-danger btn-sm rounded-3 px-3 fw-semibold btn-statis">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'Login_Page_PBL.html';
+        }
+    </script>
+</body>
+
+</html>

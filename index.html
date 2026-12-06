@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodTour</title>
+
+    <!--Boostrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (untuk ikon profil) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!--Font-->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /*Background*/
+        body {
+            background-image: url('Indonesia.jpe');
+            background-size: cover;
+            background-position: center -45px;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            background-color: black;
+        }
+
+        .hero-section {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            
+        }
+
+        .hero-box {
+            background-color: rgba(15, 10, 45, 0.72);
+            backdrop-filter: blur(6px);
+            padding: 35px 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-title {
+            font-family: "Lobster Two", sans-serif;
+            color: white;
+            font-size: 80px;
+            margin-bottom: 0;
+            line-height: 1.1;
+            text-shadow: 3px 3px 3px 3px black;
+        }
+
+        .hero-subtitle {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 40px;
+            color: #FE7A36;
+            margin-top: -5px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 3px 3px black;
+        }
+
+        .hero-login {
+            font-family: "Fredoka", sans-serif;
+            font-size: 30px;
+            background-color: white ;
+            border-radius: 10px;
+            border: none;
+            color: black;
+            padding: 5px 25px;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 6px 6px 5px 5px black;
+        }
+
+        /*Navigation Bar*/
+        nav {
+            background-color: #FE7A36;
+            color: black;
+        }
+
+        .navbar-brand {
+            font-family: "Lobster Two", sans-serif;
+            font-size: 30px;
+        }
+
+        .nav-link {
+            color: black;
+            font-size: 21px;
+            font-family: "Fredoka", sans-serif;
+        }
+
+        .navbar-nav {
+            gap: 35px;
+        }
+
+        /*Profile Login*/
+        .profile-login {
+            color: black;
+            font-size: 40px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+
+                <a class="navbar-brand me-5" href="Front_Page_PBL.html"><b>FoodTour</b></a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Recipe</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Restaurant Review</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="#">Event</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Forum</a>
+                        </li>
+                    </ul>
+
+                    <a href="Login_Page_PBL.html" class="profile-login" title="Login Customer">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero-section">
+            <div class="hero-box">
+            <h1 class="hero-title">Jelajahi Cita Rasa Nusantara</h1>
+            <p class="hero-subtitle border-0">Temukan makanan Legendaris mu!</p>
+            <a href="Login_Page_PBL.html" class="hero-login">Masuk Sekarang</a>
+            </div>
+        </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
